@@ -130,6 +130,7 @@ a:hover {
 .card {
     overflow: hidden;
     margin-bottom: 1rem;
+    color: var(--app-text);
 }
 
 .login-container,
@@ -447,6 +448,10 @@ textarea:focus {
     font-size: 0.85rem;
 }
 
+
+.detail-value {
+    color: var(--app-text);
+}
 .amount-display,
 .total-row.final {
     color: #8bc4ff;
