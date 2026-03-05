@@ -47,13 +47,6 @@
             <button type="submit" class="btn btn-primary btn-login">Sign In</button>
         </form>
 
-        <div class="info mt-4 text-start">
-            <p><strong>Demo Credentials:</strong></p>
-            <p>Admin: <code>admin</code> / <code>admin123</code></p>
-            <p>Reception: <code>reception</code> / <code>reception123</code></p>
-            <p>Manager: <code>manager</code> / <code>manager123</code></p>
-        </div>
-
         <div class="copyright mt-3">
             &copy; 2024 Ocean View Resort, Galle. All rights reserved.
         </div>
