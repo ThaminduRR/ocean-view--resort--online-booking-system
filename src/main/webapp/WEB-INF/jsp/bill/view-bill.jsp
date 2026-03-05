@@ -12,6 +12,14 @@
     <title>Bill - Ocean View Resort</title>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/css/theme.css">
+    <style>
+        @media print {
+            .page-header,
+            .actions {
+                display: none !important;
+            }
+        }
+    </style>
 </head>
 <body>
     <%

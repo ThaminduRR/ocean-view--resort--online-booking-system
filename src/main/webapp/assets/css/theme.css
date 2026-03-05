@@ -64,6 +64,16 @@ a:hover {
     font-size: 1.2rem;
 }
 
+.brand-link {
+    color: var(--app-text);
+    text-decoration: none;
+}
+
+.brand-link:hover {
+    color: #d7ebff;
+    text-decoration: none;
+}
+
 .header > div,
 .user-info {
     display: flex;

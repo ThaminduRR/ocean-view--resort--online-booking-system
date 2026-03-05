@@ -29,7 +29,7 @@
     %>
 
     <div class="header">
-        <h1>Ocean View Resort</h1>
+        <h1><a href="<%= request.getContextPath() %>/dashboard" class="brand-link">Ocean View Resort</a></h1>
         <div class="user-info">
             <span><%= user.getFullName() != null ? user.getFullName() : user.getUsername() %></span>
             <span>|</span>
