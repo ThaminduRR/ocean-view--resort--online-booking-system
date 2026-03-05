@@ -48,7 +48,7 @@
         </form>
 
         <div class="copyright mt-3">
-            &copy; 2024 Ocean View Resort, Galle. All rights reserved.
+            &copy; <%= java.time.Year.now().getValue() %> Ocean View Resort, Galle. All rights reserved.
         </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
