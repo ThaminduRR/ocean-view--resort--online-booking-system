@@ -474,6 +474,86 @@ textarea:focus {
     align-items: end;
 }
 
+.filters-panel {
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.filters-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+    flex-wrap: wrap;
+}
+
+.filter-form + .filter-form {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--app-border);
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 2fr auto;
+    gap: 0.65rem;
+    align-items: end;
+}
+
+.status-filter-grid {
+    grid-template-columns: minmax(220px, 1fr) auto;
+}
+
+.filter-field {
+    min-width: 180px;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.reservation-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.btn-action {
+    min-width: 60px;
+    font-weight: 600;
+    border-radius: 0.45rem;
+}
+
+.btn-action-view {
+    --bs-btn-bg: #1f5c99;
+    --bs-btn-border-color: #1a4e82;
+    --bs-btn-color: #e7f3ff;
+    --bs-btn-hover-bg: #1b4f85;
+    --bs-btn-hover-border-color: #143c65;
+}
+
+.btn-action-edit {
+    --bs-btn-bg: #53698a;
+    --bs-btn-border-color: #465b78;
+    --bs-btn-color: #ecf2ff;
+    --bs-btn-hover-bg: #465b78;
+    --bs-btn-hover-border-color: #3b4d66;
+}
+
+.btn-action-bill {
+    --bs-btn-bg: #1d7f61;
+    --bs-btn-border-color: #186b52;
+    --bs-btn-color: #e1fff2;
+    --bs-btn-hover-bg: #186b52;
+    --bs-btn-hover-border-color: #145643;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
@@ -568,6 +648,20 @@ table th {
     .feature-grid,
     .detail-grid {
         grid-template-columns: 1fr;
+    }
+
+    .filter-grid,
+    .status-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-actions {
+        width: 100%;
+    }
+
+    .filter-actions .btn {
+        flex: 1;
+        min-width: 120px;
     }
 
     .header {

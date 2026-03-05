@@ -140,14 +140,14 @@
                     <div class="form-group">
                         <label for="checkIn">Check-in Date <span class="required">*</span></label>
                         <input type="date" id="checkIn" name="checkIn" class="form-control" required
-                               min="<%= DateUtil.formatDate(new java.util.Date()) %>"
+                               <%= isEdit ? "" : "min=\"" + DateUtil.formatDate(new java.util.Date()) + "\"" %>
                                value="<%= existingReservation != null && existingReservation.getCheckIn() != null ? DateUtil.formatDate(existingReservation.getCheckIn()) : "" %>">
                     </div>
 
                     <div class="form-group">
                         <label for="checkOut">Check-out Date <span class="required">*</span></label>
                         <input type="date" id="checkOut" name="checkOut" class="form-control" required
-                               min="<%= DateUtil.formatDate(new java.util.Date()) %>"
+                               <%= isEdit ? "" : "min=\"" + DateUtil.formatDate(new java.util.Date()) + "\"" %>
                                value="<%= existingReservation != null && existingReservation.getCheckOut() != null ? DateUtil.formatDate(existingReservation.getCheckOut()) : "" %>">
                     </div>
                 </div>

@@ -31,7 +31,6 @@
     <div class="container">
         <div class="page-header">
             <h1>Reservations</h1>
-            <a href="<%= request.getContextPath() %>/reservations?action=add" class="btn btn-primary">New Reservation</a>
         </div>
 
         <% if (request.getAttribute("error") != null) { %>
@@ -46,28 +45,57 @@
             </div>
         <% } %>
 
-        <div class="toolbar">
-            <form class="search-form" action="<%= request.getContextPath() %>/reservations" method="post">
+        <div class="filters-panel">
+            <div class="filters-head">
+                <div>
+                    <h2 class="h5 mb-1">Find And Filter Reservations</h2>
+                    <p class="mb-0 text-muted">Search by guest details or quickly narrow results by status.</p>
+                </div>
+                <a href="<%= request.getContextPath() %>/reservations?action=add" class="btn btn-primary">New Reservation</a>
+            </div>
+
+            <form class="filter-form" action="<%= request.getContextPath() %>/reservations" method="post">
                 <input type="hidden" name="action" value="search">
-                <select name="searchType" class="form-select">
-                    <option value="id">Reservation ID</option>
-                    <option value="name">Guest Name</option>
-                    <option value="contact">Contact Number</option>
-                </select>
-                <input type="text" name="searchValue" placeholder="Search..." class="form-control" required>
-                <button type="submit" class="btn btn-primary">Search</button>
+                <div class="filter-grid">
+                    <div class="filter-field">
+                        <label for="searchType" class="form-label mb-1">Search by</label>
+                        <select id="searchType" name="searchType" class="form-select">
+                            <option value="id" <%= "id".equals(request.getAttribute("searchType")) ? "selected" : "" %>>Reservation ID</option>
+                            <option value="name" <%= "name".equals(request.getAttribute("searchType")) ? "selected" : "" %>>Guest Name</option>
+                            <option value="contact" <%= "contact".equals(request.getAttribute("searchType")) ? "selected" : "" %>>Contact Number</option>
+                        </select>
+                    </div>
+                    <div class="filter-field">
+                        <label for="searchValue" class="form-label mb-1">Keyword</label>
+                        <input type="text" id="searchValue" name="searchValue"
+                               value="<%= request.getAttribute("searchValue") != null ? request.getAttribute("searchValue") : "" %>"
+                               placeholder="Type value and search" class="form-control" required>
+                    </div>
+                    <div class="filter-actions">
+                        <button type="submit" class="btn btn-primary">Search</button>
+                        <a href="<%= request.getContextPath() %>/reservations?action=list" class="btn btn-outline-secondary">Clear</a>
+                    </div>
+                </div>
             </form>
 
-            <form action="<%= request.getContextPath() %>/reservations" method="get">
+            <form class="filter-form" action="<%= request.getContextPath() %>/reservations" method="get">
                 <input type="hidden" name="action" value="list">
-                <select name="status" class="form-select">
-                    <option value="">All Status</option>
-                    <option value="confirmed" <%= "confirmed".equals(request.getAttribute("filterStatus")) ? "selected" : "" %>>Confirmed</option>
-                    <option value="checked_in" <%= "checked_in".equals(request.getAttribute("filterStatus")) ? "selected" : "" %>>Checked In</option>
-                    <option value="checked_out" <%= "checked_out".equals(request.getAttribute("filterStatus")) ? "selected" : "" %>>Checked Out</option>
-                    <option value="cancelled" <%= "cancelled".equals(request.getAttribute("filterStatus")) ? "selected" : "" %>>Cancelled</option>
-                </select>
-                <button type="submit" class="btn btn-primary">Filter</button>
+                <div class="filter-grid status-filter-grid">
+                    <div class="filter-field">
+                        <label for="status" class="form-label mb-1">Reservation status</label>
+                        <select id="status" name="status" class="form-select">
+                            <option value="">All Status</option>
+                            <option value="confirmed" <%= "confirmed".equals(request.getAttribute("filterStatus")) ? "selected" : "" %>>Confirmed</option>
+                            <option value="checked_in" <%= "checked_in".equals(request.getAttribute("filterStatus")) ? "selected" : "" %>>Checked In</option>
+                            <option value="checked_out" <%= "checked_out".equals(request.getAttribute("filterStatus")) ? "selected" : "" %>>Checked Out</option>
+                            <option value="cancelled" <%= "cancelled".equals(request.getAttribute("filterStatus")) ? "selected" : "" %>>Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="filter-actions">
+                        <button type="submit" class="btn btn-primary">Apply Filter</button>
+                        <a href="<%= request.getContextPath() %>/reservations?action=list" class="btn btn-outline-secondary">Reset</a>
+                    </div>
+                </div>
             </form>
         </div>
 
@@ -106,11 +134,13 @@
                             <td>LKR <%= String.format("%,.2f", r.getTotalAmount() != null ? r.getTotalAmount() : 0) %></td>
                             <td><span class="badge badge-<%= r.getStatus().toString().toLowerCase().replace('_', '-') %>"><%= r.getStatus() %></span></td>
                             <td>
-                                <a href="<%= request.getContextPath() %>/reservations?action=view&id=<%= r.getReservationId() %>" class="btn btn-sm btn-outline-primary me-1 mb-1">View</a>
+                                <div class="reservation-actions">
+                                <a href="<%= request.getContextPath() %>/reservations?action=view&id=<%= r.getReservationId() %>" class="btn btn-sm btn-action btn-action-view">View</a>
                                 <% if (r.isActive()) { %>
-                                    <a href="<%= request.getContextPath() %>/reservations?action=edit&id=<%= r.getReservationId() %>" class="btn btn-sm btn-outline-secondary me-1 mb-1">Edit</a>
-                                    <a href="<%= request.getContextPath() %>/bill?reservationId=<%= r.getReservationId() %>" class="btn btn-sm btn-outline-success mb-1">Bill</a>
+                                    <a href="<%= request.getContextPath() %>/reservations?action=edit&id=<%= r.getReservationId() %>" class="btn btn-sm btn-action btn-action-edit">Edit</a>
+                                    <a href="<%= request.getContextPath() %>/bill?reservationId=<%= r.getReservationId() %>" class="btn btn-sm btn-action btn-action-bill">Bill</a>
                                 <% } %>
+                                </div>
                             </td>
                         </tr>
                         <% } %>

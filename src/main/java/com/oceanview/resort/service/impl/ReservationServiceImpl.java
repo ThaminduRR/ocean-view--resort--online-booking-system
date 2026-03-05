@@ -30,7 +30,7 @@ public class ReservationServiceImpl implements ReservationServiceInterface {
     @Override
     public Reservation createReservation(Reservation reservation) {
         // Validate reservation
-        Map<String, Object> validation = validateReservation(reservation);
+        Map<String, Object> validation = validateReservation(reservation, false);
         if (!(Boolean) validation.get("valid")) {
             return null;
         }
@@ -74,7 +74,7 @@ public class ReservationServiceImpl implements ReservationServiceInterface {
         }
 
         // Validate the updated reservation
-        Map<String, Object> validation = validateReservation(reservation);
+        Map<String, Object> validation = validateReservation(reservation, true);
         if (!(Boolean) validation.get("valid")) {
             return false;
         }
@@ -158,6 +158,10 @@ public class ReservationServiceImpl implements ReservationServiceInterface {
 
     @Override
     public Map<String, Object> validateReservation(Reservation reservation) {
+        return validateReservation(reservation, false);
+    }
+
+    private Map<String, Object> validateReservation(Reservation reservation, boolean allowPastCheckIn) {
         Map<String, Object> result = new HashMap<>();
         result.put("valid", true);
         result.put("message", "Validation successful");
@@ -227,10 +231,18 @@ public class ReservationServiceImpl implements ReservationServiceInterface {
             return result;
         }
 
-        if (!ValidationUtil.isValidDateRange(reservation.getCheckIn(), reservation.getCheckOut())) {
-            result.put("valid", false);
-            result.put("message", ValidationUtil.getErrorMessage("date_range", null));
-            return result;
+        if (allowPastCheckIn) {
+            if (!reservation.getCheckOut().after(reservation.getCheckIn())) {
+                result.put("valid", false);
+                result.put("message", "Invalid date range. Check-out must be after check-in.");
+                return result;
+            }
+        } else {
+            if (!ValidationUtil.isValidDateRange(reservation.getCheckIn(), reservation.getCheckOut())) {
+                result.put("valid", false);
+                result.put("message", ValidationUtil.getErrorMessage("date_range", null));
+                return result;
+            }
         }
 
         // Calculate nights
